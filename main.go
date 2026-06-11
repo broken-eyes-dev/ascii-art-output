@@ -6,7 +6,13 @@ import (
 	"os"
 )
 func main () {
-	content, err := os.ReadFile("thinkertoy.txt")
+	bannerName := "thinkertoy.txt"
+
+	if len(os.Args) == 3 {
+		bannerName = os.Args[2]
+	}
+	
+	content, err := os.ReadFile(bannerName + ".txt")
 	if err != nil { 
 		fmt.Println(err)
 		return
