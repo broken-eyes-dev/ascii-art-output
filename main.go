@@ -22,12 +22,15 @@ func main () {
 	text := os.Args[1]
 	textLines := splitInput(text)
 
+	result := ""
+
 	for _, line := range textLines {
-		renderLine(line, lines)
+		result += renderLine(line, lines)
 	}
+	fmt.Print(result)
 }
 
-func renderLine(text string, lines []string) {
+func renderLine(text string, lines []string) string {
 	allLetters := [][]string{}
 
 	for _, letter := range text {
@@ -35,13 +38,15 @@ func renderLine(text string, lines []string) {
 		allLetters = append(allLetters, letterLines)
 	}
 	
+	result :=""
 	// Print row by row so characters appear side by side
 	for row := 0; row < 8; row++ {
 		for _, currentLetter := range allLetters {
-			fmt.Print(currentLetter[row])
+			result += currentLetter[row]
 		}
-		fmt.Println()
+		result += "\n"
 	}
+	return result
 }
 
 func getCharacter(char rune, lines []string) []string {
