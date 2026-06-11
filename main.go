@@ -6,26 +6,48 @@ import (
 	"os"
 )
 func main () {
-	bannerName := "thinkertoy.txt"
-
-	if len(os.Args) == 3 {
-		bannerName = os.Args[2]
+	if len(os.Args) < 2 {
+		fmt.Println("missing argument")
+		return
 	}
-	
+
+	outputFile := ""
+	text := ""
+	bannerName := "thinkertoy"
+
+	if strings.HasPrefix(os.Args[1], "--output=") {
+		outputFile = strings.TrimPrefix(os.Args[1], "--output=")
+
+		if outputFile == "" || len(os.Args) != 4 {
+			printUsage()
+			return
+		}
+
+		text = os.Args[2]
+		bannerName = os.Args[3]
+	} else {
+		if len(os.Args) > 3 {
+			printUsage()
+			return
+		}
+		
+		text = os.Args[1]
+
+		if len(os.Args) == 3 {
+			bannerName = os.Args[2]
+		}
+	}
+
 	content, err := os.ReadFile(bannerName + ".txt")
 	if err != nil { 
 		fmt.Println(err)
 		return
 	}
-	if len(os.Args) < 2 {
-		fmt.Println("missing argument")
-		return
-	}
+
 	banner := strings.ReplaceAll(string(content), "\r\n", "\n")
 	banner = strings.ReplaceAll(banner, "\r", "")
 	lines := strings.Split(banner, "\n")
 
-	text := os.Args[1]
 	textLines := splitInput(text)
 
 	result := ""
@@ -33,7 +55,16 @@ func main () {
 	for _, line := range textLines {
 		result += renderLine(line, lines)
 	}
-	fmt.Print(result)
+
+	if outputFile != "" {
+		err = os.WriteFile(outputFile, []byte(result), 0644)
+		if err != nil {
+			fmt.Println(err)
+			return
+		}
+	} else {
+		fmt.Print(result)
+	}
 }
 
 func renderLine(text string, lines []string) string {
@@ -64,4 +95,10 @@ func getCharacter(char rune, lines []string) []string {
 
 func splitInput(text string) []string {
 	return strings.Split(text, "\\n")
+}
+
+func printUsage() {
+	fmt.Println("Usage: go run . [OPTION] [STRING] [BANNER]")
+	fmt.Println()
+	fmt.Println("EX: go run . --output=<fileName.txt> something standard")
 }
