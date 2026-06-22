@@ -4,6 +4,9 @@
 
 ASCII-Art Output is a Go program that converts text into ASCII-Art using different banner styles and allows the result to be written to a text file using the `--output=` flag.
 
+Originally developed as a team project during the Zone01 curriculum.
+Repository later cleaned and maintained as part of my personal portfolio.
+
 Supported banners:
 
 * thinkertoy
@@ -51,8 +54,4 @@ This project helped practice:
 
 ## Authors
 
-Ncamargo
-
-Aledanoi
-
-Bmenuet
+broken-eyes-dev
